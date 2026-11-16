@@ -31,6 +31,7 @@ def main() -> None:
         "If a debt episode came due this session (a correction, a wrong assumption, a rule applied "
         "past its scope, a silent preference override, a provenance/competence or state drift, or a "
         "near-miss), ask for a capture pass now, BEFORE relying on the summary. "
+        "Each new episode carries its Class line (one of the seven classes). "
         f"Logbook: {path}"
     )
 

@@ -42,6 +42,12 @@ assert h.class_tally(ep(9, "scope-creep") + LOG, window=20)["scope-creep"]["n"] 
 assert h.long_episodes(ep(7, "scope-creep", words=300) + LOG, cap=150) == [7]
 assert h.long_episodes(LOG, cap=150) == []
 
+# Missing Class line: the newest episodes without one are named, so the schema cannot quietly lapse
+# (2026-11-16 audit: the twelve newest episodes had none, eleven days after the field was added).
+assert h.unclassified_recent(ep(8) + ep(7, "scope-creep") + LOG, newest=5) == [8]
+assert h.unclassified_recent(LOG, newest=5) == []           # EP-001 is old: outside the newest five
+assert h.unclassified_recent(LOG, newest=6) == [1]
+
 # Distillation nudge: N episodes since the standing layer last changed.
 # state is a dict {"layer_hash": ..., "episodes_at_change": ...}; the function returns
 # (new_state, due) and is pure so the test needs no files.

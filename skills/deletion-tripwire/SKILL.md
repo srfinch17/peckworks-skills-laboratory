@@ -84,16 +84,39 @@ A 40-day audit counted 43 blocks. 29 were real deletes of throwaway render and b
 under temp, and the full protocol was completed once: agents picked a new folder name and moved
 on, leaving the junk behind. A guard used that way protects nothing and trains the workaround.
 
-So for a recursive delete (or a `robocopy /MIR` destination) whose EVERY target resolves strictly
-inside a scratch folder, the hook does the enumeration itself: it walks each target, and lets the
-command through only when it finds no symlink and no junction. A link inside the target is still
-a hard block, named in the message. Safety still comes from enumeration, never from prediction.
+So one fixed shape of command gets through without the protocol. The hook does the enumeration
+itself: it walks each target and allows the command only when it finds no symlink and no junction.
+A link inside the target is still a hard block, named in the message. Safety still comes from
+enumeration, never from prediction.
 
-The hook refuses to vouch, and falls back to the normal block, whenever it cannot be certain what
-the command will touch: a variable it cannot resolve to a literal, a loop, a pipe feeding targets
-in, `$(...)`, bash brace expansion, a `cd` into a folder that does not exist, a wildcard directly
-under a scratch folder, or a target that is the scratch folder itself. Deletes anywhere else,
-`git clean`, `git reset --hard`, `find -delete` and the rest still need the full protocol.
+**The shape (all of it is required):**
+
+- The delete is the WHOLE command: one line, nothing before it, nothing after it, nothing piped.
+  Nothing else can run before or beside it, so the folder the hook walked is the folder the
+  delete meets. The rest of the work goes in the next command.
+- Each target is a full literal path strictly inside a scratch folder: no variables, no relative
+  paths, no wildcards, no `..`, no names starting with a dot.
+
+```
+rm -rf /c/Temp/build7 2>/dev/null                                         # Bash, the whole command
+Remove-Item -Recurse -Force C:\Temp\build7 -ErrorAction SilentlyContinue  # PowerShell, the whole command
+```
+
+The block message says this whenever scratch folders are configured, so an agent that is blocked
+on a throwaway folder learns the shape from the block itself. Everything else, including a delete
+of a scratch folder written any other way, gets the normal block and the full protocol.
+
+**Why a fixed shape and not a parser (the lesson of the first attempt, same day).** The first
+version tried to read shell text: it resolved variables, followed `cd`, expanded wildcards and
+set "inert" text aside. An isolated attack review found seventeen ways to make it allow a harmful
+delete, among them bash dropping backslashes that Python keeps (`/.\./` is `..`), a variable set
+in a way the reader did not see, a `cd` that existed only inside a comment, and a link created
+earlier in the same command. A second round against a "delete first, anything after" shape found
+seven more: a pipe or a PowerShell pipeline argument can create a link after the hook's walk, and
+a backslash in a file name turned a heredoc into a redirect. Shell text cannot be parsed safely
+with patterns. A fixed shape that is the ENTIRE command can be checked. When a guard needs an
+exception, write the exception as a whole-command shape, then have someone attack it before it
+goes live, and keep attacking until a round finds nothing.
 
 ## What it blocks / what it lets through
 
@@ -103,8 +126,8 @@ under a scratch folder, or a target that is the scratch folder itself. Deletes a
 | `Remove-Item -Recurse` (+ aliases/abbreviations) | non-delete commands with `-r` flags (`grep -r`) |
 | `rd|rmdir|del /s` | `rm -rf node_modules` / `__pycache__` (single simple target) |
 | `robocopy /MIR|/PURGE` | approved rerun with fresh ledger entry |
-| `git clean -f*`, `git reset --hard` | a recursive delete wholly inside a scratch folder, after the hook's own link walk |
-| `find -delete` / `find -exec rm`, `shutil.rmtree` | `-Recurse:$false`; delete words inside text that is only written (see below) |
+| `git clean -f*`, `git reset --hard` | a scratch delete in the fixed shape above, after the hook's own link walk |
+| `find -delete` / `find -exec rm`, `shutil.rmtree` | `-Recurse:$false`; a command that is nothing but one `cat > file <<'TAG'` heredoc |
 | `dd of=/dev/*`, `mkfs`, `format X:` | |
 
 ## Common Mistakes
@@ -119,11 +142,12 @@ under a scratch folder, or a target that is the scratch folder itself. Deletes a
 - **Treating a quiet tripwire as a broken one.** It is pattern-based and stays silent on normal
   work by design (a guard that fires constantly gets tuned out). Known ceilings are named in
   the design spec; grow the pattern list with incidents, not speculation.
-- **Two kinds of written text are set aside, and only these two (2026-11-16; a third of all
-  blocks in the audit were text that merely mentioned a delete).** (1) The body of a heredoc read
-  by `cat` or `tee` into a file that the same command never mentions again. Written and then run
-  in one command stays live. (2) Python source (`python - <<EOF` or `python -c "..."`) that cannot
-  shell out: its own tree-delete calls still count, shell words inside its strings do not. The
+- **One kind of written text is set aside, and only one (2026-11-16; a third of all blocks in the
+  audit were text that merely mentioned a delete).** A command that is nothing but a single
+  `cat > file <<'TAG'` heredoc, with a quoted tag, a plain file name with no backslash, and
+  nothing after the closing tag, is a file write: nothing in its body can run in that command. Anything looser was shown to be unsafe
+  (an unquoted tag expands `$(...)`, text after the tag runs, a Python string can shell out), so
+  a Python heredoc that mentions a delete is still blocked. Use a file editor for those. The
   ceiling is unchanged: a script written to disk and run LATER is never seen.
 - **Weakening the matcher because prose tripped it.** The guard cannot tell running a
   destructive command from *talking about one* — a commit message or echo that mentions the
@@ -142,3 +166,15 @@ miniature in this lab — a routine "clean up any junk" pass deleted the artifac
 skill's only test evidence ([[paladin-review-works]]). Design spec:
 `docs/specs/2026-07-19-deletion-tripwire-design.md`. Field wins to be appended per the
 Provenance win rule.
+
+- 2026-11-16, the audit and the two ways through. A 40-day transcript audit counted 43 blocks and
+  one completed protocol, which led to the scratch-delete shape and the file-write shape. The
+  change went through three isolated attack rounds before commit. Round one, against a parser:
+  17 holes, design discarded. Round two, against "delete first, anything after": 7 holes, shapes
+  narrowed to the whole command. Round three: both shapes held, the pattern matcher agreed with
+  the original on 12,550 real commands and 300,000 random ones, and one hole dating from July was
+  found in the node_modules shortcut (`find -delete -name node_modules` passed) and closed. The
+  fix for that last hole is tested and was not itself re-attacked. Replayed against the 45
+  commands the hook had blocked before, the final version passes 2 as they were written: the
+  saving comes from agents writing throwaway deletes in the shape the block message now teaches.
+  The same rounds also replaced a pattern scan that took seconds on padded input.

@@ -142,6 +142,12 @@ def recurrence_summary(text: str, window: int = 30, top: int = 3) -> str:
             f"{body}. Before acting in one of these classes, open the latest episode named.")
 
 
+def unclassified_recent(text: str, newest: int = 5):
+    """Ids among the newest `newest` episodes that carry no Class line. The recurrence counter is
+    only as good as that line; an audit found the twelve newest episodes without one."""
+    return [n for n, block in episodes(text)[:newest] if not CLASS_LINE.search(block)]
+
+
 def long_episodes(text: str, cap: int = EPISODE_WORD_CAP):
     """Ids of the newest three episodes that run over the word cap (EP-161's lesson applied to the log itself)."""
     return [n for n, block in episodes(text)[:3] if len(block.split()) > cap]
@@ -210,6 +216,15 @@ def main() -> None:
                      "points to, not in the log" % ("s" if len(over) > 1 else "",
                                                      ", ".join(f"EP-{n:03d}" for n in over),
                                                      "" if len(over) > 1 else "s", EPISODE_WORD_CAP))
+
+    bare = unclassified_recent(text)
+    if bare:
+        warns.append("episode%s %s carr%s no Class line, so the recurrence count cannot see %s: add "
+                     "`- **Class:** <slug> | **Recurs:** EP-...` under the Date line (the seven slugs are in "
+                     "the skill's class table)" % ("s" if len(bare) > 1 else "",
+                                                   ", ".join(f"EP-{n:03d}" for n in bare),
+                                                   "y" if len(bare) > 1 else "ies",
+                                                   "them" if len(bare) > 1 else "it"))
 
     # Reminder cadence + distillation baseline share one small JSON state file.
     state_path = os.path.join(os.path.dirname(path), ".assumption_debt_reminder_state")
