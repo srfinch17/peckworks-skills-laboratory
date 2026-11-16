@@ -1,6 +1,9 @@
 ---
 name: training-the-reader
-description: Use when a teaching or study artifact must get plainer across repeated cold reads; when the same reader stalls keep recurring page after page (a term used before it is defined, a number with no origin, a 40-word sentence, a picture that decorates instead of carrying the mechanism); when a rewrite must keep code, figures and tables frozen while only the prose changes; or when cold reads and Feynman-style rewrites are being delegated to cheaper models and each read should start from what the last one found instead of re-deriving it.
+description: >-
+  Use when a teaching page must get plainer across repeated cold reads, when the same reader
+  stalls keep recurring (a term before its definition, a number with no origin), or when cold
+  reads and plain-language rewrites are being delegated to cheaper models.
 ---
 
 # Training the Reader
@@ -13,7 +16,7 @@ from a judgment the reader must make to a check a script makes for free. Over ti
 model spends its tokens only on what scripts cannot judge: does the everyday picture carry the
 mechanism, and would a person have to read this twice.
 
-**REQUIRED BACKGROUND:** superpowers:iterative-lesson-refinement (the reader profile the twin is
+**REQUIRED BACKGROUND:** iterative-lesson-refinement (the reader profile the twin is
 derived from) and educational-html-prep (the Feynman page rules). This skill adds the learning
 loop those two lack: a catalog that grows, an audit contract that feeds it, a promotion rule.
 

@@ -1,6 +1,9 @@
 ---
 name: deletion-tripwire
-description: Use when a TRIPWIRE block message appears after a destructive command, when wiring the deletion guard on a new machine, or before any bulk deletion or cleanup — "remove junk", "clean up", "delete old files", "wipe this folder", clearing an old installation, or any recursive/force delete — so the enumerate-confirm-ledger protocol runs before anything leaves existence.
+description: >-
+  Use when a TRIPWIRE block message appears after a shell command, before any bulk deletion or
+  cleanup the user asks for ("clean up", "remove junk", "wipe this folder"), or when wiring the
+  deletion guard on a new machine.
 ---
 
 # Deletion Tripwire
@@ -72,6 +75,26 @@ manually as a PreToolUse entry matching `Bash|PowerShell`:
 
 Ledger default: `~/.claude/deletion-ledger/`. Self-check: `python hooks/test_guard.py`.
 
+Any arguments after the ledger folder are extra **scratch folders** (for example a `C:\Temp`
+you use for throwaway builds). The system temp folder is always one.
+
+## Scratch folders: the hook enumerates for you (added 2026-11-16)
+
+A 40-day audit counted 43 blocks. 29 were real deletes of throwaway render and build folders
+under temp, and the full protocol was completed once: agents picked a new folder name and moved
+on, leaving the junk behind. A guard used that way protects nothing and trains the workaround.
+
+So for a recursive delete (or a `robocopy /MIR` destination) whose EVERY target resolves strictly
+inside a scratch folder, the hook does the enumeration itself: it walks each target, and lets the
+command through only when it finds no symlink and no junction. A link inside the target is still
+a hard block, named in the message. Safety still comes from enumeration, never from prediction.
+
+The hook refuses to vouch, and falls back to the normal block, whenever it cannot be certain what
+the command will touch: a variable it cannot resolve to a literal, a loop, a pipe feeding targets
+in, `$(...)`, bash brace expansion, a `cd` into a folder that does not exist, a wildcard directly
+under a scratch folder, or a target that is the scratch folder itself. Deletes anywhere else,
+`git clean`, `git reset --hard`, `find -delete` and the rest still need the full protocol.
+
 ## What it blocks / what it lets through
 
 | Blocked (any shell) | Allowed |
@@ -80,8 +103,8 @@ Ledger default: `~/.claude/deletion-ledger/`. Self-check: `python hooks/test_gua
 | `Remove-Item -Recurse` (+ aliases/abbreviations) | non-delete commands with `-r` flags (`grep -r`) |
 | `rd|rmdir|del /s` | `rm -rf node_modules` / `__pycache__` (single simple target) |
 | `robocopy /MIR|/PURGE` | approved rerun with fresh ledger entry |
-| `git clean -f*`, `git reset --hard` | |
-| `find -delete` / `find -exec rm`, `shutil.rmtree` | |
+| `git clean -f*`, `git reset --hard` | a recursive delete wholly inside a scratch folder, after the hook's own link walk |
+| `find -delete` / `find -exec rm`, `shutil.rmtree` | `-Recurse:$false`; delete words inside text that is only written (see below) |
 | `dd of=/dev/*`, `mkfs`, `format X:` | |
 
 ## Common Mistakes
@@ -96,6 +119,12 @@ Ledger default: `~/.claude/deletion-ledger/`. Self-check: `python hooks/test_gua
 - **Treating a quiet tripwire as a broken one.** It is pattern-based and stays silent on normal
   work by design (a guard that fires constantly gets tuned out). Known ceilings are named in
   the design spec; grow the pattern list with incidents, not speculation.
+- **Two kinds of written text are set aside, and only these two (2026-11-16; a third of all
+  blocks in the audit were text that merely mentioned a delete).** (1) The body of a heredoc read
+  by `cat` or `tee` into a file that the same command never mentions again. Written and then run
+  in one command stays live. (2) Python source (`python - <<EOF` or `python -c "..."`) that cannot
+  shell out: its own tree-delete calls still count, shell words inside its strings do not. The
+  ceiling is unchanged: a script written to disk and run LATER is never seen.
 - **Weakening the matcher because prose tripped it.** The guard cannot tell running a
   destructive command from *talking about one* — a commit message or echo that mentions the
   patterns gets blocked (observed twice on day one, on this very skill's own commit messages).

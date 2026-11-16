@@ -1,6 +1,10 @@
 ---
 name: managing-assumption-debt
-description: Use when collaborating with a human over many sessions and unstated assumptions could silently compound into expensive misunderstandings - when a rule or preference is stated in absolute terms (never/always/all/every), when about to deviate from a stated preference, when forming a belief about what the collaborator knows or has built, before producing anything irreversible or externally-facing (resumes, public sites, published repos, sends), or when checking whether you and they still agree on where the project actually stands.
+description: >-
+  Use when a rule or preference is stated in absolute terms (never, always, every), when about to
+  deviate from a stated preference, when forming a belief about what the collaborator knows or has
+  built, before anything irreversible or external, when a debt comes due and an episode must be
+  logged, or when asked for an assumption check.
 ---
 
 # Managing Assumption Debt
@@ -98,6 +102,11 @@ classes, open the latest episode named.** A data audit on 2026-11-05 found 29 pe
 were admitted repeats, several within hours of the rule being written, while the injected layer had
 absorbed no new weight in 36 episodes: the repeat classes were in the log and never in front of a
 session. Counting them is the mechanical form of distillation.
+
+**An episode without its Class line is invisible to that count.** An audit on 2026-11-16 found
+the twelve newest episodes had none, eleven days after the field was added, so the injected
+summary read "unclassified 17 of 30". The hook now names any of the five newest episodes that
+lack the line. Write it when the episode is written.
 
 **Every ten episodes, one standing weight is added or retired.** The hook tracks episodes since the
 standing layer last changed and nudges when ten have landed. An episode that changes no weight is a diary

@@ -1,10 +1,9 @@
 ---
 name: emoting-on-8x8
 description: >-
-  Use when creating, redesigning, or debugging an expression, glyph, or custom animation for the
-  ESP32-S3 8x8 LED matrix (Claude's expression channel: matrix_express / matrix_animate / the CANNED
-  library in mcp_server/expressions.ts), including when an expression "doesn't read," looks like one
-  flat color, flickers, or freezes the board.
+  Use when creating, redesigning, or debugging an expression, glyph, or animation for the ESP32-S3
+  8x8 LED matrix (matrix_express, matrix_animate), including when one "doesn't read", looks like
+  one flat color, flickers, or freezes the board.
 ---
 
 # Emoting on the 8×8 panel

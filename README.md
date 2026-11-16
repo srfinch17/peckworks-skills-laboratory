@@ -4,7 +4,7 @@ A workshop where **skills for LLM agents are engineered, not just written**: dev
 test-first against baseline agent behavior, hardened by adversarial review, deployed into
 the live runtime by symlink, and required to earn their keep with a logged field-win record.
 
-Every skill here is in daily production use in the maintainer's Claude Code setup. Nothing
+Every skill here is installed in the maintainer's Claude Code setup, and its use is measured. Nothing
 ships on vibes: a skill exists because an agent was first observed failing without it.
 
 ## Quick start
@@ -22,8 +22,8 @@ truth, no drift. The skills are also portable to any runtime that reads the
 [agentskills.io](https://agentskills.io) `SKILL.md` format: copying a skill folder into
 that runtime's skills directory is enough.
 
-One skill (`managing-assumption-debt`) is optionally hook-powered; `install.sh` prints the
-`settings.json` wiring it needs at the end of its run.
+Three skills are hook-powered (`managing-assumption-debt`, `deletion-tripwire`,
+`pause-before-nuclear-fanout`); `CLAUDE.md` lists the `settings.json` wiring each needs.
 
 ## The discipline
 
@@ -52,28 +52,28 @@ One skill (`managing-assumption-debt`) is optionally hook-powered; `install.sh` 
 
 ## The skills
 
+Fourteen are installed. Each `SKILL.md` holds the rules; the dated cases that produced them are in
+the `FIELD-NOTES.md` beside it, and heavy reference is under `references/`.
+
 | Skill | What it does | Born from |
 |---|---|---|
-| `managing-assumption-debt` | Catches high-leverage unstated assumptions between a human and an agent before they compound; ships SessionStart/PreCompact hooks that re-inject the standing layer | 17 real assumption-debt episodes mined from weeks of transcripts |
-| `nemesis-review` | Adversarial review by a motivated-but-unassailable expert: hostile enough to dig, honesty-gated so findings stay defensible, with a mandatory concession section | A design plan whose polite reviews kept passing while real flaws survived |
-| `paladin-review` | The supportive mirror of the nemesis: a reviewer bound by a life-debt who protects your *outcome* — catches where you're about to hurt yourself (irreversible / secret-leaking footguns) and where you under-sell a real win, behind a dual honesty gate (no flattery, no crying wolf) | Two neutral reviews that caught a planted secret leak but missed — and inverted — a real bug the author called "nothing risky" |
-| `deletion-tripwire` | A mechanical PreToolUse hook that blocks destructive commands until enumerate → confirm → ledger → approve; blast radius is everything *reachable*, and safety comes from enumeration, never prediction | A public data-loss incident (a cleanup followed folder-links into live Documents/Pictures after the agent predicted "safe") plus a local "clean up junk" pass that deleted test evidence |
-| `review-court` | The harness that convenes the full panel as a guaranteed ceremony — intent packet, both siblings invoked fresh, domain skeptics, isolated parallel dispatch, orchestrator verify-pass, receipts archived before cleanup | Hand-rolled review ceremonies that silently dropped steps: the pairing rule (seven reviews in a row) and, later, the run's own evidence |
-| `iterative-lesson-refinement` | Hardens a teaching artifact into "defend it live" form via isolated learner/expert personas and an escalating cold quiz; 18 generalizable teaching lessons | A clean-reading lesson that scored 10/10 on recall while hiding real holes |
-| `educational-html-prep` | The Feynman teaching-page craft: plain claim, analogy, inline-SVG diagram, defend-cold Q&A, plus a reusable CSS component kit and visual-verify workflow | ~15 study pages of accreted rules and repeat mistakes |
-| `versioning` | One canonical VERSION stamped into every independently-deployed artifact, each self-reporting, with a drift check | Multi-artifact repos where "is the fix actually deployed?" had no answer |
-| `emoting-on-8x8` | Making expressions legible on a 64-pixel LED matrix at low brightness: silhouette test, brightness-band color math, motion-carries-meaning | An ESP32-S3 matrix that kept rendering mud |
-| `feynman-explanation` | Explaining to someone working cold: map first, analogy before code, every symbol and acronym defined at first use, a per-learner mastered list so training wheels come off per item | A sharp learner who kept getting buried under unglossed jargon and walls of text |
-| `avoid-sycophantic-blowback` | Kills the hype-then-crash cycle when reporting news to a human: calibration before interpretation, a signal-strength taxonomy, mood counterweighting, and a one-word recalibration codeword | A staffing firm's templated shortlist email that got amplified into an emotional crash |
-| `sandwich-test` | Closes the intent–interpretation gap at instruction handoff: a five-class misread taxonomy, a tiered live protocol (silent check → state the reading → hard-stop at the irreversible line), and a cold-reader audit that rebuilds the PB&J game's barrier with isolated subagents | The peanut-butter-and-jelly game: an executor following the letter of an instruction while feeling fully compliant |
-| `capturing-judgment-as-data` | Turns a human's taste verdicts into a reproducible record instead of unrepeatable comments: pair-structured rounds, frozen baselines and rollback as first-class, drawings over comment boxes | Feedback that kept arriving as comments nobody could reproduce, and a fix "verified" against an instrument the human couldn't see |
-| `look-driven-iteration` | The cheap-render → grounded-feedback → measure-then-fix loop for work judged by eye; its core claim is a spending rule — review and tests gate *shipping*, not *exploring* | Expensive verification burned on looks the human had not approved yet |
-| `pause-before-nuclear-fanout` | Prices any multi-agent launch and asks before spending (a PreToolUse hook refuses a Workflow with no typed estimate); runs the same crux-and-advocates protocol inline with zero agents for any decide-between or is-this-true request; re-checks at every phase boundary and kills the run once the answer is visible; when a deliberation does run it is cruxes first (fact vs preference, shown to the user), priors before evidence, base rates before specifics, two advocates in a short serial exchange, double-crux on what remains, the orchestrator as judge, stop on information not rounds; the deliverable is a sub-400-word plain answer, and facts about the user travel with their source or not at all | A two-option decision the user had already made: 59 agents, 12.7M tokens, a 6,000-word report they had to ask to have explained, and a panel inference reported back to them as their own words |
-| `guarding-silent-failures` | Operations that fail while returning valid-looking output, and the checks meant to catch them — including the rule that a clean probe result is only evidence if the probe was first proven able to fail | One CAD session that hit six in a day: a fillet that ate 38% of a part and rendered fine, an AO pass that "worked" and did nothing, a cleanup that reported removing twelve files it never touched |
-| `stretching-frontier-tokens` | Spends the strongest model only where the frontier matters: measure the transcript first, then climb *down* — script it, cheapest capable model, frontier only for diagnosis, design, and prose aimed at the human | A measured session where images were 76.7% of all bytes and the frontier model did 100% of the loop, including screenshot choreography |
-| `cadquery-modeling` | CadQuery/OpenCASCADE recipes: identify edges by what they *are* with an asserted count, because point-based selectors lie; select topologically when no geometric test can separate the boundaries | `fillet()` dying with "no suitable edges" on geometry whose pocket and outer edge overlap in radius |
-| `rehearsing-against-a-counterparty` | Runs the real artifact against N independent simulated counterparties built from documented behaviour, with your own replies scripted and the opponent hardened each round; its central finding is that the reply protocol wins the headline number while the document wins every term underneath it | 31 runs across 8 rounds rehearsing a one-shot counter-offer, which reversed five of the assistant's own recommendations before the message was sent |
-| `training-the-reader` | A self-improving cold-read loop for teaching artifacts: a defect catalog every reader reads first and appends to, a plain-prose gate script (sentence cap, term-before-definition, number-without-origin, frozen code/figures/tables), and a promotion rule that turns any class seen twice into a check; cheap models do the reading and rewriting, the frontier writes only the analogy seeds | A 21-file interview-prep library the maintainer called "verbal insanity": four cold reads re-derived the same defect classes from scratch, a rewriter died emitting one 34 KB file, and nothing carried forward between reads |
+| `nemesis-review` | Adversarial review by a motivated-but-unassailable expert: hostile enough to dig, honesty-gated so findings stay defensible, with a mandatory concession section. Also carries the court checklist (how to run a panel without dropping steps), the paladin lens (a reviewer on the author's side) and the cold-reader audit of instructions | A design plan whose polite reviews kept passing while real defects sat in it |
+| `look-driven-iteration` | The cheap-render, grounded-feedback, measure-then-fix loop for work judged by eye. Review and tests gate *shipping*, not *exploring*. Also carries the judgment record: how a person's taste verdicts become reproducible data | Expensive verification burned on a look nobody had approved yet |
+| `guarding-silent-failures` | Operations that fail while returning valid-looking output, and the checks meant to catch them, including the rule that a clean probe result is only evidence if the probe was first shown to fail | One day of CAD work that hit six silent failures |
+| `managing-assumption-debt` | Catches high-leverage unstated assumptions between a human and an agent before they compound; ships SessionStart/PreCompact hooks that re-inject the standing layer and count recurring classes | Real assumption-debt episodes mined from months of sessions |
+| `deletion-tripwire` | A mechanical PreToolUse hook that blocks destructive commands until enumerate, confirm, ledger, approve. Blast radius is everything *reachable*; safety comes from enumeration, never prediction | A public data-loss incident and a local miniature of it |
+| `pause-before-nuclear-fanout` | Prices any multi-agent launch and asks before spending (a hook refuses a Workflow with no typed estimate), runs a crux-and-advocates protocol inline with zero agents, and carries the model ladder: script it, cheapest capable model, frontier only for diagnosis and design | A 12M-token panel for a decision already made |
+| `rehearsing-against-a-counterparty` | Runs the real message against N independent simulated counterparties built from documented behaviour, with your own replies governed by a written protocol | A one-shot negotiation |
+| `feynman-explanation` | Explaining to someone working cold: map first, analogy before code, every symbol and acronym defined at first use, a per-learner mastered list so training wheels come off per item | A sharp learner who kept getting buried in jargon |
+| `educational-html-prep` | The Feynman teaching-page craft: plain claim, analogy, inline-SVG diagram, defend-cold Q&A, plus a reusable CSS component kit and visual-verify workflow | About 30 study pages of accreted rules |
+| `iterative-lesson-refinement` | Hardens a teaching artifact into "defend it live" form via isolated learner and expert personas and an escalating cold quiz | A clean-reading lesson that scored 10/10 on recall while hiding real holes |
+| `training-the-reader` | A self-improving cold-read loop for teaching artifacts: a defect catalog every reader reads first and appends to, and a plain-prose gate script | The same reader stalls recurring page after page |
+| `avoid-sycophantic-blowback` | Kills the hype-then-crash cycle when reporting news to a human: calibration before interpretation, a signal-strength taxonomy, mood counterweighting | A templated email amplified into a crash |
+| `cadquery-modeling` | CadQuery/OpenCASCADE recipes: identify edges by what they *are* with an asserted count, because point-based selectors lie | `fillet()` dying with no usable error |
+| `emoting-on-8x8` | Making expressions legible on a 64-pixel LED matrix at low brightness: silhouette test, brightness-band color math, motion carries meaning | An LED matrix that kept rendering mud |
+
+Six earlier skills were merged or retired in an audit on 2026-11-16, on measured use: see
+[`retired/README.md`](retired/README.md) for what went where and why.
 
 A note on flavor: these are **live production copies, not genericized forks.** Some skills
 reference the maintainer's own workspace (a study-page dashboard, specific repos, a private
@@ -104,8 +104,10 @@ peckworks-skills-laboratory/
   install.sh               # idempotent: links every skills/* into ~/.claude/skills
   skills/
     <skill-name>/
-      SKILL.md             # required
+      SKILL.md             # required: the rules, kept small because it loads on every call
+      FIELD-NOTES.md       # optional: dated cases and the win log; never loads on its own
       <supporting files>   # optional: hooks, CSS kits, references, *.template.md schemas
+  retired/                 # skills no longer installed, and a README saying where each went
   tools/
     skill_usage_report.py  # transcript sweep: per-skill fire-rate, last-used, never-invoked
   _template/

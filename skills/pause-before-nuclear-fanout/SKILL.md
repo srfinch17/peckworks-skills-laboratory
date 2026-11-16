@@ -1,6 +1,11 @@
 ---
 name: pause-before-nuclear-fanout
-description: Use for any research-and-decide or compare-and-choose request, with or without agents ("should I X or Y", "pros and cons", "debate this", "is this claim true", "which design", build vs buy, "research this and advise me"), and before launching a Workflow, a multi-agent panel, a research sweep, a verify-every-claim pass, or more than two subagents for one request, and again at every phase boundary while one is running. Applies with extra force when an "exhaustive" or "orchestrate by default" mode is on, when the request says "deep dive", "don't hold back", "N agents", "exhaustive", or "research everything", and whenever the person paying has complained about token cost before.
+description: >-
+  Use before launching a Workflow, a multi-agent panel, a research sweep, or more than two
+  subagents for one request, and at each phase boundary while one runs; for research-and-decide or
+  compare-and-choose requests ("should I X or Y", "debate this", "research this and advise me");
+  and when deciding which work goes to cheaper models because the strongest model's quota is the
+  bottleneck.
 ---
 
 # Pause Before Nuclear Fanout
@@ -95,6 +100,22 @@ A fact about the user passed into a fan-out loses its scope at every hand-off: a
 - Agents label any characterization of the user as their own inference.
 - The synthesis never writes "you said", "you have told me", or "you value" unless it quotes the user's own message or a file line it opened. Otherwise: "one advisor's read is..."
 
+## Which model does the work (the ladder)
+
+When the strongest model is the scarce resource, spend it only where it matters. Climb down
+before spending up:
+
+1. **Script it.** Fixed choreography is one command returning text, not many tool round-trips.
+2. **The cheapest capable model, as a subagent,** for mechanical work and for building from an
+   explicit spec.
+3. **The frontier model only for** diagnosis of why, design of the rule, and words aimed at the human.
+
+Delegate only terminal outputs (a number, a file, a passing suite). Nothing under about 10k
+tokens of work is worth a hand-off. Never delegate the brief, the review, or the gate. The
+guardrails, the delegation contract and the measured runs are in `references/model-tiers.md`
+(this was its own skill, stretching-frontier-tokens, until 2026-11-16); its dated cases are in
+`FIELD-NOTES.md`, which does not load with the skill.
+
 ## The hold-up message
 
 Four lines, then stop:
@@ -133,6 +154,6 @@ Four lines, then stop:
 
 ## Real-world impact
 
-Origin, 2026-09-12: 40 completed agents (21 more died at a usage limit and were re-run), about 12.2M tokens, six hours, for a two-option decision the user had already called. The verdict matched their gut; the top-ranked factor was partly a line the pipeline put in their mouth; the one condition the summary kept repeating was one they had already settled; the report was 6,000 words they had to ask to have explained. Their words: "you could have just stopped and advised me that I didn't need all of that." That sentence is this skill.
+Origin, 2026-09-12: 40 completed agents (21 more died at a usage limit and were re-run), about 12.2M tokens, six hours, for a two-option decision the user had already called. The verdict matched their gut; the top-ranked factor was partly a line the pipeline put in their mouth; the one condition the summary kept repeating was one they had already settled; the report was 6,000 words they had to ask to have explained. Their verdict: the right move was to stop and say that none of it was needed. That sentence is this skill.
 
 Test record (same day, cheap single-shot agents): with the skill loaded and the originating request plus the exhaustive-mode reminder, the agent posted the hold-up message with a token estimate before launching; placed at the research-done boundary, it stopped the run and wrote the three-sentence verdict; asked for the final answer, it produced 251 words with the estimate marked as one advisor's and no "you said." Caveat on the control: the no-skill agent also offered to pause, because its prompt said the user was on a metered plan. The real baseline is the origin session, where no such cue existed and nothing paused. The skill's job is to be that cue in every session.

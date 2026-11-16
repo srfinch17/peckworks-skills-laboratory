@@ -78,6 +78,14 @@ questions.
   common-mistakes section. Use a small flowchart only for non-obvious decision points.
 - **One excellent example** beats five mediocre ones in different languages.
 - **Separate files** only for heavy reference (100+ lines) or reusable tools/scripts.
+- **Rules in `SKILL.md`, cases in `FIELD-NOTES.md`.** `SKILL.md` loads in full every time the
+  skill is called, so it holds only what changes behavior. Dated field cases, the win log and
+  worked history go in a `FIELD-NOTES.md` beside it, which never loads on its own. Budget:
+  `SKILL.md` under about 25 KB, description under about 450 characters (every description loads
+  in every session of every project). An audit on 2026-11-16 found four skills at 58 to 133 KB,
+  mostly appended cases.
+- **Merge before adding.** A new lesson goes into the skill that already owns the moment. Start a
+  new skill only for a moment that no existing skill fires on.
 - **Match the form to the failure:** prohibitions + rationalization tables for discipline
   failures; positive recipes/contracts for wrong-shaped output.
 
@@ -94,12 +102,16 @@ Copy `_template/SKILL.md` into `skills/<your-skill-name>/SKILL.md` and fill it i
 
 ## Logging value: the Provenance win rule
 
-Usage counts are decoration; **logged wins are evidence.** Every skill carries a `## Provenance`
-section, and the standing rule is:
+Usage counts are decoration; **logged wins are evidence.** Every skill keeps a win log, and the
+standing rule is:
 
 > When a skill visibly earns its keep in the field (catches a defect, prevents a bad commit,
-> saves a rework cycle), append a dated one-line win to its Provenance section **in the same
-> session**: the moment is the signal, and it does not survive until "later."
+> saves a rework cycle), append a dated win to its `FIELD-NOTES.md` **in the same session**: the
+> moment is the signal, and it does not survive until "later." If the case changes what an
+> agent should DO, also add the one-line rule to `SKILL.md`. The case itself stays in the notes.
+
+(Small skills that have never been split still carry a `## Provenance` section in `SKILL.md`;
+move it to `FIELD-NOTES.md` when the file passes the size budget.)
 
 - Keep entries scrubbed (this repo is public): what was caught and why the skill's mechanism
   caught it, never the maintainer's personal details.

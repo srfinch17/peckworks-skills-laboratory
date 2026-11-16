@@ -110,8 +110,30 @@ for skill_path in "$SKILLS_SRC"/*/; do
   linked=$((linked+1))
 done
 
+# Prune: a link that points into THIS repo's skills/ folder at a skill that is no longer there
+# (retired, merged, renamed). Only links are touched, and only with a non-recursive remove of
+# the link itself, so a real folder can never be deleted here. Added 2026-11-16, when six skills
+# left skills/ and their links on every machine would otherwise have dangled.
+pruned=0
+for link in "$SKILLS_DEST"/*; do
+  [ -L "$link" ] || continue
+  current="$(readlink "$link")"
+  case "$(printf %s "$current" | tr '[:upper:]' '[:lower:]')" in
+    "$(printf %s "$SKILLS_SRC" | tr '[:upper:]' '[:lower:]')"/*) ;;
+    *) continue ;;                      # points somewhere else: not ours to touch
+  esac
+  [ -f "$current/SKILL.md" ] && continue
+  if rm "$link" 2>/dev/null || { command -v cygpath >/dev/null 2>&1 \
+       && MSYS_NO_PATHCONV=1 cmd /c rmdir "$(cygpath -w "$link")" >/dev/null 2>&1; }; then
+    echo "  pruned   $(basename "$link") (its skill is no longer in skills/)"
+    pruned=$((pruned+1))
+  else
+    echo "  FAILED   could not remove the dead link $(basename "$link")" >&2
+  fi
+done
+
 echo
-echo "Done. linked=$linked  repointed=$fixed  skipped=$skipped  shadowed=${#shadowed[@]}"
+echo "Done. linked=$linked  repointed=$fixed  skipped=$skipped  pruned=$pruned  shadowed=${#shadowed[@]}"
 echo "Skills load at session start, so start a NEW Claude Code session to pick up changes."
 echo
 

@@ -1,10 +1,9 @@
 ---
 name: cadquery-modeling
 description: >-
-  Use when writing or debugging CadQuery/OpenCASCADE parametric CAD models in Python: creating CAD
-  geometry for 3D printing (peckworks-cadmesh model.py files or similar), when fillet() or chamfer()
-  throws StdFail_NotDone / "BRep_API: command not done", or when a boolean-heavy solid refuses edge
-  operations.
+  Use when writing or debugging CadQuery/OpenCASCADE CAD models in Python, when fillet() or
+  chamfer() throws StdFail_NotDone or "BRep_API: command not done", or when a boolean-heavy solid
+  refuses edge operations.
 ---
 
 # CadQuery modeling

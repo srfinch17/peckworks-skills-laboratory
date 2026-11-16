@@ -1,6 +1,9 @@
 ---
 name: rehearsing-against-a-counterparty
-description: Use when a high-stakes written exchange is imminent and you get roughly one shot at the opening move - a negotiation, an offer response, a counter, an escalation, a dispute letter, a pitch - and the other side has a documented behavioural record. Also use when asked to "game this out", "war-game it", "run it past a simulated X", "what will they do when I send this", or when a review keeps passing but the plan has never been tested against a motivated opponent.
+description: >-
+  Use when a high-stakes written message is about to be sent and the opening move largely decides
+  the outcome (a negotiation, offer response, counter, escalation, dispute letter, pitch), or when
+  asked to "game this out", "war-game it", or "what will they do when I send this".
 ---
 
 # Rehearsing Against a Counterparty

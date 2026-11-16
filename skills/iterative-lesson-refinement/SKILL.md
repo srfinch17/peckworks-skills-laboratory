@@ -1,6 +1,9 @@
 ---
 name: iterative-lesson-refinement
-description: Use when a teaching or study artifact (HTML page, study pack, explainer, interview-prep doc) must hold up under live questioning, when a lesson "reads fine" but the learner keeps failing follow-up questions, when asked to "battle-test / tighten / refine" a lesson, or when a learner needs to genuinely own a topic fast instead of reciting it.
+description: >-
+  Use when a teaching or study artifact must hold up under live questioning, when a lesson reads
+  fine but the learner keeps failing follow-up questions, or when asked to "battle-test",
+  "tighten", or "refine" a lesson.
 ---
 
 # Iterative Lesson Refinement
@@ -96,7 +99,7 @@ it?") plus, for technical pages, a domain-accuracy skeptic. Field case 2026-07-0
 that passed the reader-twin 9/10 still had three defend-cold answers that each detonated on the
 first follow-up (a healthcheck fix that did not fix the race, an EXPOSE claim that ignored
 `-P`, and a grounding line that overclaimed a skill the reader had not authored, the exact
-trap that had already cost a real final-round interview). Only the adversarial panel caught them. This is why the gate is two instruments,
+trap that fails under live follow-up questions). Only the adversarial panel caught them. This is why the gate is two instruments,
 not one: reader-twin proves it teaches, nemesis proves it does not get the reader killed in the room. If the learner ever hits a defect while studying,
 treat it as a build failure with a root cause in this loop (usually a persona slot that didn't
 match them): fix the page, fold the lesson back into this skill, and tighten the reader profile.

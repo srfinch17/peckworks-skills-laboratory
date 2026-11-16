@@ -1,7 +1,13 @@
 ---
 name: skill-name-with-hyphens
-description: Use when [specific triggering conditions, symptoms, and keywords; third person, no workflow summary]
+description: >-
+  Use when [specific triggering conditions, symptoms, and keywords; third person, no workflow
+  summary; under about 450 characters, because this loads in every session]
 ---
+
+<!-- SKILL.md holds the RULES and stays under about 25 KB. Dated field cases and the win log go in
+     a FIELD-NOTES.md beside this file, which never loads on its own. -->
+
 
 # Skill Name
 

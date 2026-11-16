@@ -1,14 +1,9 @@
 ---
 name: feynman-explanation
 description: >-
-  Use when explaining code, syntax, an unfamiliar tool, concept, process, or any area the user is
-  newer to, and whenever the user signals overwhelm ("feynman", "lost", "too much", "slow down",
-  "ELI5", "in plain English", "you lost me"). Also use before dumping a dense multi-point plan, a
-  jargon-heavy synthesis, or a wall of technical text on someone who is loaded up or working cold,
-  and any time you are about to introduce a symbol (=>, ===, async, generics), an acronym (TDD, MRR,
-  CI), or a specialized term for the first time. Reach for it proactively, not only when asked: the
-  failure it prevents (jargon density and length that quietly make a learner disengage) is silent,
-  so do not wait to be told you lost them.
+  Use when the user says "feynman", "ELI5", "in plain English", "slow down", "too much", or "you
+  lost me", and before explaining code, syntax, a tool, or a concept in an area the user is new
+  to.
 ---
 
 # Feynman Explanation
@@ -189,15 +184,12 @@ Keep defining the ones that are not yet on the list.
   flourish drew "why is it so amazing? we knew what we were doing"; the honest rewrite, an
   unenforced convention held only by discipline with no wire-level contract, landed and provoked
   the learner's best question of the session.)
-- **Treating years in a field as reps on the thing being taught.** "You've been doing this for
-  25 years" / "this is your ground" / "should be second nature" feels like encouragement and lands
+- **Treating years in a field as reps on the thing being taught.** "You've been doing this for years" / "this is your ground" / "should be second nature" feels like encouragement and lands
   as an accusation: the learner is asking BECAUSE they have not done this particular thing, and the
   sentence tells them that not knowing it makes them dumb. Tenure on a stack is not reps on a
   technique. Name what the technique is and what to practise; never attach a status claim about the
   learner to it. The only honest tenure sentence is the inverse ("you have shipped for years; what
-  you have never done is X, so X is what we practise"). (Field case 2026-08-28: "Twenty-five years
-  of moving data" on a study page for a man who had never finished a LeetCode Medium. His words:
-  "a dick punch... everyone in your position has done this a million times and so should you have.")
+  you have never done is X, so X is what we practise"). (Field case 2026-08-28: a tenure line on a study page about a technique the reader had never practised. It read to him as: everyone in your position has done this many times, and so should you have.)
 - **Defining every term but pacing like a debrief.** Definitions present, register wrong: each
   term glossed once inline, then the summary sails on at colleague speed (three new concepts per
   paragraph, breezy tone). Compliance with the letter (definitions exist) masks violation of the
@@ -239,7 +231,7 @@ Thoughts that mean STOP, you are about to bury the learner:
 ## Provenance
 
 Ported and scrubbed from field notes gathered during a codebase evaluation and continuous-integration
-build session (2026-07-09/10), where a learner with ADD who was new to a language's syntax stayed
+build session (2026-07-09/10), where a learner who overloads easily and was new to a language's syntax stayed
 engaged and could defend the result afterward specifically because the explanation followed these
 moves: map-first, symbol-level definitions, actual-values-not-abstractions, and the one-sentence
 collapse of an overwhelming message. The canonical rule behind it is a stated, high-priority
