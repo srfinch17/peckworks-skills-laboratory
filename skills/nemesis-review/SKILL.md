@@ -901,3 +901,19 @@ read as a squashed card, needing drawn views). Three things held: a confirmation
 fixes made, so charter it to look there; a reviewer's "pro fix" that is a drawing job is reported to the owner with
 its cost rather than attempted in the same pass; and the budget (two rounds here, three spent) ends the loop, with
 the owner deferring further refinements closing it, not a clean report.
+
+Success 2026-11-06 on peckworks-screensavers (the Thanksgiving saver, seven rounds of one day: squirrels with tree dens, a
+curl turn, a perch and a romp; a hitched tractor), run SOLO on opus at the owner's "do a nemesis real quick", AFTER his
+"looks great" on the last round, with its own plain copy of the repo, the day's diff, the owner's seven asks verbatim, the
+author's claims restated as claims, the instruments, and licence to render and log: 267k tokens, 26 minutes, 20 runs. Nine
+findings, nine verified against the code, none dropped. The division that held: the author's instruments read "0 refused,
+0 frozen" on every log and were blind to a squirrel confined 272 s beside a pumpkin because nothing was ever tried; the
+reviewer brought the pond's old "confined within 12 px for T s" measure and found it in 7 of 8 logs. The blocker lived in
+the round the owner had just praised: a den trip whose page books used different anchors (a 59 px jump) and whose author
+had judged it on a contact sheet that cropped the WRONG animal (the tool matched any squirrel). Three refinements: (1) a
+verdict on a round is a verdict on its direction, so the nemesis runs on it anyway, and the author's own look-check tool is
+an artifact to attack (it named no animal); (2) charter the reviewer to bring the project's OLD metrics to the new feature
+(a confinement count outlived the pond it was written for); (3) after the fix pass, the reviewer's metric found a tenth
+cause the review could not have seen: a feature added in parallel (a farm dog whose bark reached the patch) froze the
+squirrels, and the stall read as a steering pocket. When a build runs alongside the review, re-run the reviewer's measures
+on the merged result and read the animal's reactions, not only its position, before fixing what the metric names.

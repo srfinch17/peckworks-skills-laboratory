@@ -925,3 +925,17 @@ outside the cloud. None of the three fixes was wrong on its own page. Four rules
 And a budget observation: three rounds on one reviewer, each finding faults inside the last round's fixes, is the
 pattern, not a failure; the owner deferring further refinements is what ends it, and the one item left is
 named to the owner as theirs, with its cost.
+
+## Field addition (2026-11-06): "I don't understand that thing" is a placement question
+
+A painted pond on a far hillside drew "i really dont understand that disc thing above the horses". The first fix was
+decoration (a terrace of lighter ground round it), which made a bigger disc; the second was a move to a spot a foreground
+tree hid at the common screen shape; the third put it on the flattest band of ground in view with a bank, ripples and
+reeds. Two rules: when the person's line is a question about WHAT a thing is, the fix is where it stands or whether it
+exists, never more detail on it (absence beats a fake); and a new placed thing is checked for being in view at every screen
+shape before it is painted well. Same day, same project: a new resident drawn after an older one put the older in front of
+it ("the clothesline is in front of everything"): every new moving thing names what it is drawn before and after.
+
+## Field addition (2026-11-11): look at one picture of the stage before reading a third log
+
+A predator-and-prey scene in a snow field: the lead changed selection rules over several rounds from log lines ("no candidate", "run-up 3.4 m") before opening a single frame. One frame showed the cause: a pond filled the middle of the field, so the only free ground was a crowded strip a few metres wide, and the performance as designed did not fit. For anything staged in a space, render the stage with the actors' positions first, measure the free ground, then design the performance to fit it. This is the mirror of "read the log before the sheet": the log says what happened, the picture says what is possible. If a log from one run is to aim a later frame dump, first prove the run repeats (see the 2026-11-11 case in `guarding-silent-failures`).

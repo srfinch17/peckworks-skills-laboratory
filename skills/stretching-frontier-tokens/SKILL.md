@@ -149,3 +149,19 @@ not in their scope); and the adversarial review round, which the helpers' own ch
 tuned a visit gap against a visibility count its own fade bug had inflated). Rule confirmed: delegate the making
 of a bounded piece with a pattern and a proof; keep the brief, the merge, the whole-system measurement and the
 review.
+
+## Field case 2026-11-11: a helper that died, a world that changed, and what was worth delegating
+
+An animated feature (two predators hunting small animals in a snow scene) built by a lead with cheaper helpers. Four rules:
+
+- **A helper that stopped without a final report leaves files that look merged.** A helper merging two others' work died silently; its files compiled and went in under a plan of "merge, film, publish". On film the main feature had never worked (one hunter's catch never landed, the other never chose a target on any of three seeds). No final report means every claim in the brief is unproven: run the brief's own forced-outcome test dials and read their logs before planning anything on top, and budget for finishing the feature, not merging it.
+- **A feature built against one version of the world is re-proved when the world changes under it.** Helper A built the hunt while prey hid in burrows; helper B, in parallel, replaced burrows with cover the prey sits beside. Every geometric assumption in A's hunt (room for a run-up, prey far from cover, prey alone) was false on B's scene. With two parallel helpers on interacting pieces, the merge is a new build: rerun the first one's acceptance tests on the merged world.
+- **An unrequested extra from a helper is switched off, not fixed.** A helper added a third prey kind nobody asked for and neither test dial worked; it was disabled in normal runs with a comment naming how to re-enable it. Brief helpers with "build only what is asked; list ideas in the report".
+- **Delegate writing and bounded building, not "read these big logs and tell me what happened".** Measured in one session: a docs-follow-code pass cost about 137k tokens and landed with two small corrections; a diary write-up from commit messages and a state file cost about 98k and landed; a digest of eleven large logs cost about 263k and its best findings duplicated what a 30-line filter script, written by the lead in five minutes, had already printed. Write the filter and read its output yourself.
+
+## Field case 2026-11-11 (b): a helper's forgotten wait loop, and a blocker that was not one
+
+From the same session. Two rules:
+
+- **Every wait loop in a brief carries a timeout.** A cheaper-model helper started a background shell that waited in an "until the file exists, sleep 5" loop for a test run it then abandoned under another name. The loop had no timeout and sat for three and a half hours, and the helper's final report was held back until the lead killed it, so for hours the helper looked like it had died without reporting. When a helper goes quiet, list the processes it started before deciding it is dead.
+- **A dead tool is a blocker only after the same job has been tried through one other route.** The lead's PowerShell tool failed on every call and the lead told the owner twice that building was blocked until a new session. Calling the same interpreter through the other shell tool (pwsh -NoProfile -File script.ps1 from Bash) worked first time, hours later. The test costs one call.

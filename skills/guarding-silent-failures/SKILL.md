@@ -165,6 +165,12 @@ Failure modes to look for in your own probe:
   The tell: **a probe that changes nothing observable.** Before concluding "the check is broken",
   confirm your mutation actually moved a value the check reads. Print it.
 
+- **A cached copy outlives the thing it copied.** A scene's static backdrop held some trees; the
+  trees were moved to a live layer so they could sway. An older effect that cut a patch of "the
+  tree" out of the backdrop kept running without error and drew a patch of sky: valid pixels,
+  nothing failed. Before moving a thing out of a shared buffer, grep every reader of that buffer,
+  and prove "the picture did not change" by a pixel diff with the motion switched off.
+
 ## A guard that fires on legitimate content is worse than no guard
 
 Everything above protects against a check that cannot fail. The opposite defect is cheaper to
@@ -807,3 +813,18 @@ at 38,000. Two rounds later the file was 37,878. A ceiling with a rule that says
 (every addition moves an older passage out, kept elsewhere) and a headroom check (within 10 percent of the cap, prune
 before stopping). And a message that only the human can see is a measurement the agent never takes: ask for the exact
 text, then diagnose from it. [EP-161]
+
+## Field case 2026-11-11: three checks that looked at the wrong thing
+
+From one animated-feature session.
+
+1. **A crowd test knows where bodies are, not where they are going.** Two animals chose the same landing spot half a second apart; each found it empty and they sat one inside the other for 77 of 79 sampled seconds. The cure was one shared question asked by every choice of destination: is somebody there OR on their way there. Any "is this free" check over moving agents must include claims on destinations, not only current positions.
+2. **A passing check that did not look at the thing.** A "settings dialog opens" check passed for weeks while the dialog was taller than the screen, so the last controls and the OK button were unreachable. The saved screenshot was clipped at the screen edge, which was the evidence, and nobody read it. When a check saves a picture, the picture's own size and edges are data: a capture exactly as tall as the screen is a clipped capture.
+3. **Two runs of one seed, and two clocks in one log.** The same seed gave different positions on two runs (work painted on side threads, a start that waited on them in real time), so a frame dump aimed with an earlier run's log filmed the wrong seconds; and one subsystem's log clock ran 6.0 s behind the dump's clock, so a second dump filmed empty snow. Diff two logs of the same seed before any two-pass "log, then film" workflow; otherwise log and film in the same run with a wide window. When a log has more than one clock, write the offset at the top of the instrument. (Extends the 2026-10-26 case above: a seed repeats a build, not always a run.)
+
+## Field case 2026-11-11 (b): the patch that did not apply, and the filter that hid the hit
+
+From the same session.
+
+1. **A patch that wrote nothing, chained with ";" to the steps that trusted it.** A Python patch script asserted three anchors before writing the file. The third anchor was wrong, so the script wrote nothing and raised. The command line joined the patch, the build and six filmed test runs with ";", so the build said OK and the runs ran: about five minutes of filming on unchanged code, read as "the fix did nothing". Guard: the patch prints one word on success and the build is chained behind it with "&&", never ";".
+2. **A filter on a detector's output is a claim about where the thing is.** A pop detector's report was filtered to the part of the picture where the animal was assumed to be (x over 1050). The animal's creep began at x 960. The filtered report was empty and "no pops" went to the owner, then was retracted when a strip was opened. Guard: read the place from the log first, and when a filtered report is empty, print the unfiltered count beside it.
