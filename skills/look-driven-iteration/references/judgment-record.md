@@ -164,6 +164,12 @@ inference the agent makes; when verdicts and instruments diverge, re-read the gr
 touching either. And treat a round spent fixing the evaluation process as a real round: it is
 where the value per iteration is set.
 
+### Blind comparisons: probe the form before the rules freeze
+
+- Before the rules freeze, run each group once on a throwaway prompt and print length and layout per group. Fix any leak in the prompt (ask every group for one format) while that is still allowed.
+- The judging page holds card numbers and text only. The key lives in a separate sealed file; search the built page for group labels before the judge opens it.
+- Write the author's prediction and the verdict rule to disk before the first run. The author does no judging.
+
 ### The instrument sees structure, never wrongness
 
 Field-proven 2026-09-05: a render-domain scorer that measures tone structure under the owner's marks

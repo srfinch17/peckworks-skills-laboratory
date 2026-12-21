@@ -812,3 +812,64 @@ Artlab bird day, three corrections from the owner, each one sentence:
 - **A window scorer is void when the candidate moves the model in the frame.** Fixed pixel windows then compare
   different parts of the object; report "void", not the number. Check this before reading any scorer verdict on a
   candidate that changes pose, lean or position.
+
+## Field addition (2026-11-16): a blind comparison leaks through form, and the rules freeze after the probe
+
+A pilot compared three ways of getting creative ideas (the same prompt ten times; one run asked for ten very different ideas; the same prompt plus one randomly drawn word, ten times) over three tasks, 90 ideas in all. The owner was to judge them blind, keep, toss or star. The rules, the verdict rule and the author's sealed prediction were written to disk before any run, and a no-do-overs rule was frozen with them.
+
+- **The leak.** The author had seen the risk (ideas that come from one list may share a writing style) and written it down as a limit to disclose, not as a thing to test. A mechanical length check after all three tasks had run found the ask-nicely ideas at 16 to 20 words against 24 to 45 for the others (task 1) and 44 to 58 against 73 to 117 (task 2), all in one shared layout. The judge could spot that group on sight. It could not be fixed without editing ideas or breaking the frozen rules. The keeper measure of a 90-card, 20 to 30 minute pass may be contaminated, and the owner was told before he judged.
+- **The cheap check that was skipped:** run each group once on a throwaway prompt and print length and layout per group, BEFORE the rules freeze.
+
+Lessons:
+
+- **Probe the form first.** Before the rules freeze, run each group once on a throwaway prompt and print length and layout per group. Fix a leak in the prompt (ask every group for one format) while that is still allowed.
+- **The judging page holds card numbers and text only.** The key lives in a separate sealed file. Search the built page for group labels before the judge opens it.
+- **Seal the prediction.** The author's prediction and the verdict rule are written to disk before the first run, and the author does no judging.
+- **Test the page's click logic in a real browser,** but do not press a save button that would drop a real-looking marks file where the real one will land.
+- **Tell the judge the reading time from the actual word count,** not from a guess made before the material existed. The guess was about 15 minutes; the material took 20 to 30.
+- **Spend tokens to cut cards, never the reverse.** Generation was nearly free (67 cents for 90 ideas and the sorting) while judging costs the human 20 to 30 minutes.
+
+## Field addition (2026-12-07): being the eye for someone else's build, and leaving a checklist when the eye must go
+
+Building agents on another machine sent stills to a reviewing session that could not see their site. Agreed first: three verdict words (show, do not show, fix first with the one fix), native-size crops, the same camera before and after, and the reviewer looks before reading the sender's own numbers.
+
+- **A chosen view hides the worst number.** A side view of a body 12 percent too wide read as acceptable. The front corner view, the one the user's page opens on, showed it squat at once. Ask for the opening view before any "show".
+- **New against live.** A newly baked texture cleared the one loud fault (a doubled grille) and broke three quiet regions (streaks on a wing, a hole in a bumper, a speckled hood). The rule that decided it: the new thing replaces the live one only if no visible region is worse. Better in one place and worse in two is not better.
+- **One change per round, again.** That comparison had two changes in it (new cameras and a new painter), so it could not say which one did what.
+- **The reviewer's own causes failed three times in one day.** Each was read from WHERE faults sat in small stills (doubles blamed on blending, a ranking of cars blamed on body shape). One side-by-side at the user's camera, or one question about how a still was made (its cameras had been fitted to an older body), refuted each. "Their what is reliable, the why is a lead" applies to the reviewer's own reading too.
+- **When the reviewer has to leave, leave a checklist.** An ordered list of 11 yes or no questions, each leading to one of the three verdicts, every size marked as a starting value, with the instruction to write "judged by the checklist, not the eye" beside each item. Add a catch-all: when something looks wrong and no question fits, hide it and write what you saw.
+
+## Field addition (2026-12-07): small areas are instruments, ambient motion does not stop, and an inline script gets a syntax check
+
+- **Small areas are instruments.** On a live status page the owner circled eight small chips on a screenshot: "all these little areas are under-represented though. make them more awesome, colorful, animated, and informative." Each chip became a small instrument: a glyph, the state as a big word in its colour, a caption, and the day's tally as a bar with numbers.
+- **Ambient motion does not stop.** Later, about the dim replay of old messages that runs when nothing live is moving: "please allow the echo to flow unhindered, it triggers responses in the little modules as it passes, but they don't stop it from flowing." Ambient motion should flow; the things it passes react without holding it. Live events may still pause where a decision is made. Done by giving replayed items a zero wait, so the motion code was untouched.
+- **The slip.** A `//` comment added in the middle of a one-line statement commented out the rest of that line, and the page's whole script stopped for about four minutes. The headless measuring run still reported a live frame loop and an empty error field. `node --check` on the extracted inline script found it at once. After any edit to an inline script, run a syntax check on the extracted script before any other check, and use `/* */` inside one-line statements.
+
+## Field addition (2026-12-08): a verdict word needs a consequence, measure a cast before naming its cause, and pick a subject that can show the effect
+
+- **"Fix first" stayed on the page.** A reviewer marked one view "fix first". Nobody had written what that meant for the page, so the view stayed up, and it was the one the owner's audience laughed at. A verdict vocabulary needs a consequence per word, written where the builders read it: only "show" stays on a page other people see.
+- **Baked reflections read as cheap; moving ones read as real.** Photos projected onto painted panels carried the sky and the surroundings into the paint, and the audience compared the result to a very old game. On a clean painted surface a photo adds nothing but the place it was taken. The replacement was a clean material under a real-time environment, with photo detail kept only where it carries information.
+- **Measure the cast, then name the cause.** A first render looked blown out at the front. Patch averages (blue minus red) read +21 on the bonnet and +42 on the roof edge against +3 on the door, with no pixel at the clip level. So it was not exposure: only up-facing surfaces were tinted, which points at the light above, and the flatness was lost shading. Two crops and four patch averages turned "blown out" into a located cause and a pass number.
+- **The subject can hide the effect.** The first test subject was white. Gloss shows by reflecting something darker than the surface, so a white subject in a pale room gains almost nothing in a still. Judge a material change on the subject and view where it can show: a dark one, in motion.
+- **Leaving again: checks split by who can run them.** Before going offline the reviewer left six checks, three by number (cast, clipping, body against tyre brightness) and three by look, and a line between what a builder may show the owner as a labelled test and what waits for the reviewer before a wider audience sees it.
+
+## Field addition (2026-12-08): "too big" names a footprint, size is not a look, and the running thing says what was on screen
+
+A terminal status band (an 8x8 pixel face with small instruments beside it, 8 rows tall) had just been approved as a whole: "i love the look, i want more!" Minutes later, mid-build: "i want more. also i think this one is too big."
+
+- **Find what "this one" was before shrinking anything.** Two things on screen could have been meant, the band and a larger pane. The program writes a small state file as it runs; it showed the pane closed and which look was active in the minute the message arrived. One read settled the referent. Anything judged by eye should keep such a file: what is on screen, in which mode, now.
+- **"More" and "too big" in one sentence is a footprint budget, not a contradiction.** More content, less room. Size had been tangled into the list of looks (a half-size "mini" look), so smaller meant giving up the approved look. Size became its own setting, the approved large form stayed one command away, the small form became the default, and every new element had to fit inside it.
+- **A small band stays small only if every row is bounded.** Fixed column widths, long text cut off, a whole column dropped on a narrow window. A row that wraps hands back the height the owner just took away, and no check that draws at one width will show it.
+- **Shrinking by averaging stops working near 4x4.** The approved 8x8 mascot averaged down to 4x4 came out as an even blob; drawn enlarged before shipping it was plainly wrong. Sixteen pixels are placed by hand, with one row spent on a dark band for the eyes.
+- **Said back, not asked.** The reading ("I took this to mean the band, because the pane was closed") went in the first line of the report next to the way back, since the old size was kept. Status when written: the owner has not yet judged any of it.
+
+## Field addition (2026-12-09): the lit page judges, each layer alone before a cause, the person's idea as they said it, and one subject is one subject
+
+From a day reviewing another team's texture work on a 3D car model, through a shared folder.
+
+- **The unlit sheet passed a fault that only exists under light.** For thirteen rounds the texture was judged on flat, unlit sheets of the painted colour. On those the doors looked clean. On the product's lit page at the owner's camera the same doors were plainly wrinkled, and the owner circled them in a screenshot. The wrinkles lived in the bump (normal) map, which an unlit sheet does not draw. A diagnostic sheet locates a fault; the verdict is given on the lit product at the person's camera.
+- **Each layer alone, before anyone names a cause.** The reviewer had written a guess down first: the wrinkles are in the painted colour. One small job then drew each layer by itself (colour with no light, bare shape, the bump map). It ran in under a minute and refuted the guess: the colour was smooth and the bump map was a jagged patchwork. Flattening it on paint fixed the doors. A second guess the same hour (a mark on a tyre is two surfaces crossing) was also wrong; it was a light patch in the painted colour. Two causes read off the composite, two wrong.
+- **How a layer picture was drawn is part of its evidence.** The "bare shape" picture had been shaded per flat face, so it showed facets whether or not the shape was at fault. It was first reported as a faceted shape and corrected in the next message. Say how each layer was drawn before reading it.
+- **Judge the person's idea as they said it.** The owner had proposed one technique in two orders. One was built. The reviewer's reply then swapped which order had failed and which had held, and told the builder to report that to the owner. An independent audit the owner had asked for caught it. Before a verdict on whether someone's idea works, put their sentence beside the build and list every difference.
+- **One subject's rule is not a rule.** A paint mask tuned on a white car marked bright reflections on a dark truck, and the truck came out one flat colour, glass and lamps included. The recipe had been frozen and given a version name on one car. A second, unlike subject goes through before a recipe gets a name.
+- **A verdict from a small grid says so.** The last look of the day was a four-up grid at reduced size. The verdict went out with its limit: no native-size crops seen, so a small fault could hide.

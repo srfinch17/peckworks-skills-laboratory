@@ -188,6 +188,8 @@ separately, base layer first with the upper layers OFF. One project's every real
 ended with "turn the texture off to see the truth" - making that the default judging surface,
 at the owner's suggestion, killed the is-it-shape-or-skin-or-resolution confound that had eaten
 whole rounds. Climb rung by rung (barest form, then each addition), freezing each approved rung.
+When a look fault is reported, draw each layer alone (colour with no light, bare shape, bump map,
+gloss) BEFORE anyone names a cause: a cause read off the composite picture is a guess.
 
 Corollary, learned expensively: **noise can be load-bearing.** Coarse rendering grit was
 supplying organic irregularity the design itself lacked; each cleanup made the output
@@ -195,6 +197,9 @@ worse-looking while being MORE faithful. When polish degrades a look-judged arti
 the design was leaning on an artifact - fill the design gap, do not restore the noise.
 
 ## Screen in THEIR viewing conditions, or the screen lies
+
+An unlit or flat diagnostic sheet passes every fault that exists only under light (a bad bump map,
+gloss, reflections): use it to locate a fault, never to pass one.
 
 The screening instrument must reproduce how the human actually looks: their zoom, their
 shading model, their lighting. One project burned three rounds on "fixes" its 700px flat-shaded
@@ -332,3 +337,9 @@ Lessons logged there, by heading:
 - Field addition (2026-11-05): a fix is judged at its seams, a target is checked against its reach, the log is read before the sheet, and a dump's time base is pinned
 - Field addition (2026-11-06): "I don't understand that thing" is a placement question
 - Field addition (2026-11-11): look at one picture of the stage before reading a third log
+- Field addition (2026-11-16): a blind comparison leaks through form, and the rules freeze after the probe
+- Field addition (2026-12-07): being the eye for someone else's build, and leaving a checklist when the eye must go
+- Field addition (2026-12-07): small areas are instruments, ambient motion does not stop, and an inline script gets a syntax check
+- Field addition (2026-12-08): "too big" names a footprint, size is not a look, and the running thing says what was on screen
+- Field addition (2026-12-08): a verdict word needs a consequence, measure a cast before naming its cause, and pick a subject that can show the effect
+- Field addition (2026-12-09): the lit page judges, each layer alone before a cause, the person's idea as they said it, and one subject is one subject

@@ -178,3 +178,9 @@ Provenance win rule.
   commands the hook had blocked before, the final version passes 2 as they were written: the
   saving comes from agents writing throwaway deletes in the shape the block message now teaches.
   The same rounds also replaced a pattern scan that took seconds on padded input.
+
+## Field notes
+
+The dated cases live in `FIELD-NOTES.md` beside this file. It does not load with the skill.
+
+- Field case 2026-12-01: the full protocol, completed once, as designed

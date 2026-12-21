@@ -624,6 +624,39 @@ cause the review could not have seen: a feature added in parallel (a farm dog wh
 squirrels, and the stall read as a steering pocket. When a build runs alongside the review, re-run the reviewer's measures
 on the merged result and read the animal's reactions, not only its position, before fixing what the metric names.
 
+Success 2026-11-30 on an internal operations page (a tracking board: a model change so rows missing one field stay
+visible, a column reorder on a position-keyed table, and 13 emails filed as records), at the owner's "run a nemesis on
+it when you're done", AFTER the model change was already live. Nemesis (sonnet, drove a frozen copy at seven widths,
+245k over two passes) plus a reading skeptic (sonnet, raw mail against the filed summaries, 193k). The column reorder,
+the part the author feared, was conceded whole (the reviewer remapped the old page itself and diffed). The findings
+were all in the part already shipped: one predicate redefined for a display fix (about 30 callers) had put two records
+into an email draft addressed to an outside person; "waits on X" held for 2 of 11 visible input patterns; three of 13
+summaries stated the author's reading as the mail's words. Three refinements: (1) for a change to a shared predicate,
+charter the reviewer to list every caller whose output LEAVES the page (a draft, a send, an export) before anything
+else; (2) give the reading skeptic the instruction to enumerate every input pattern of the rule and compare each with
+the owner's one-sentence description, since the sentence the owner approved is the spec; (3) a review asked for "when
+you're done" may arrive after the live step, so say in the report which findings are live now, first.
+
+Success 2026-12-08 on a Claude Code mod (an event-driven plugin that wraps every tool call, drives an LED board over
+HTTP and mutes a second driver with a keepalive file), at the owner's "use a nemesis when you're done", BEFORE the new
+version was loaded. Nemesis (opus, 205k) plus a time-simulation skeptic (opus, 207k), each with a frozen copy; BOTH
+built a fake engine with a virtual clock and ran the real module, unasked in the nemesis's case. Converged: a retry
+keyed on "the device answers" while "the device showed it" kept failing (1,923 requests in 5 simulated minutes, the
+flag flapping 2,500 times), an open question overwritten by a brief scene's restore, a timer stopped for good by an end
+event that has no matching start, a counter with no decrement path. Singles that verified: the mute was held for the
+whole session, working or not (240 of 240 samples); the exit handler overran the engine's 1.5 s bound. 24 of the
+skeptic's 50 checks failed before the fixes, 7 after (limits left open on purpose, each named to the owner). Two
+refinements: (1) a fix can blind the reviewer's own check: one scenario read a stats file the fix stopped writing and
+reported zero, and one called an API without the new argument; after a fix pass, show each re-run check that it can
+still see the thing, or mark it not judged; (2) re-running the skeptic's harness after the first fix batch exposed a
+regression the fixes caused (a heartbeat that now stopped during a long outage), so keep the harness and run it after
+EVERY batch, not once at the end.
+
+Follow-up the same day: the next version (four new features) was gated on the kept harness alone (the same 7 fails,
+none new) and went out with no reviewer, said to the owner in those words. A kept harness is a regression gate, not a
+review: it cannot see faults in features written after it, and the report must not let "simulation passed" read as
+"reviewed".
+
 # The paladin lens (was paladin-review): field notes
 
 ## Provenance
@@ -859,3 +892,25 @@ nothing but re-reproduced every finding before the author saw any. One miss wort
 provenance-win appends to the earning skills were owed "in the same session" and were only
 written two days later during closeout - the step is easy to drop once fixes start landing;
 treat it as part of step 6, not an afterthought.
+
+**Field case 2026-12-07: a change that widens who can read a file puts the whole file in scope, not its diff.** A hostile review of two diffs (about 2,300 lines) before two pull requests, one into a live product kept by someone else. Two isolated readers saw the diffs only: the nemesis armed as the receiving maintainer, and the paladin guarding the author's outcome with that maintainer. The orchestrator then checked every quoted line against the diff files by search before passing anything on. About 390k helper tokens, about 19 minutes.
+
+Both readers, independently, put the same two items on top. Nobody had run the feature inside the host application (every host test faked the data source and the store, and all hand runs used a small sample site), and the host built from an unpinned sibling folder. The author closed both within minutes by reading the host's code.
+
+The miss: both readers noticed one working note, with a colleague's first name, in a script the change made publicly readable. The orchestrator passed it on with "search the whole file, the readers saw only the changed parts". The author's search found something far larger. The same file, unchanged by the diff, held hand-typed customer entries, staff first names dozens of times and outside addresses. On the old internal site that harmed nobody. The change moved the file to a place served before sign-in on a public product. No diff line showed it, because the content had not changed. Its audience had.
+
+Rule: when a change widens who can read a file (a new host, a new route, a library's public folder, a published repo), the whole file is in scope. Hand the reviewer the full file, or have the author search it for names, addresses and customer data before the review is called done.
+
+Smaller notes. The paladin's most used output was five lines of pull request text saying what the maintainer must do first, plus a short "do not claim" list. One paladin "win" was wider than an earlier finding allowed; cross-checking narrowed the claim before it reached the author. One finding was dropped because the author's own posted record had already refuted it, and the reply said so.
+
+**Field case 2026-12-15: a second round on the fixes paid, and both rounds still missed the loaded copy.** A small browser add-on. A first review found 9 confirmed defects; a second review of the fix pass found 7 more, all inside the fixes: a filter that dropped the real item, an in-flight job never cancelled, a guard that started after the await, and a test that asserted the second click was "ignored" when the real effect was the question wiped off the screen (a test that asserts the event, not its effect).
+
+Both rounds read the files. The first failure in real use lived between the files and the copy the user had loaded: the host kept one half from load time and read the other fresh, and the author had changed the message format between them. No test harness could see it, because it loads fresh.
+
+Charter line worth carrying: ask what the user is running right now, and how it could differ from what was reviewed.
+
+**Field case 2026-12-16: the finding became a simulation test, and the test then caught the fix four times.** A tray app with a small state machine (switch the screensaver for a season, hand it back after, never take away one picked by hand). The author's 17 tests passed. The nemesis simulated years of days and showed the main promise broken three ways: two seasons back to back, a file missing for one day, and no year in the stored key. The domain skeptic, run beside it, found every Windows call correct, so the split of work held: one lens for the calls, one for the behaviour over time.
+
+What paid most was keeping the reviewer's method instead of only its findings. The fix pass added a three-year, 300-seed simulation as a permanent test that prints the last 25 days when it fails. It failed four times against the author's own successive fixes, each time on a case nobody had listed (a pick made while the program was not running, a pick that lands back on the same item, a pick after the last day). Two of the four were wrong models in the test, two were real gaps.
+
+Also from that day: three of the author's own checks reported a result they had not measured (a setup step that had failed and was ignored, an idle clock read from the wrong counter, and a watch started while the thing it waits for was already running). A check script prints its preconditions as it reads them back, and refuses to give a verdict when one is false.

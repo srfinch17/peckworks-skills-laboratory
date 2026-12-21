@@ -174,6 +174,9 @@ Failure modes to look for in your own probe:
   tree" out of the backdrop kept running without error and drew a patch of sky: valid pixels,
   nothing failed. Before moving a thing out of a shared buffer, grep every reader of that buffer,
   and prove "the picture did not change" by a pixel diff with the motion switched off.
+- **A repeat run tested only back to back.** "Safe to run twice" is a claim about a second run after the world has moved. Run it again after the target has legitimately changed: a merge that was quiet twice in a row reported a false conflict, and wrote a duplicate, the first time a destination file had been edited in between. (2026-12-01)
+- **A derived artifact outlives its source.** A derived artifact (a fit, a cache, an index, a build) carries the identity of what it was derived from; when that changes, refuse or flag, never keep serving. (2026-12-07)
+- **A pass with nothing behind it.** Two ways to get exit 0 from a failure: a pipe (`tests | tail && ship` takes the exit code of `tail`), and a runner handed zero tests. Read the result from the program itself and require a count above zero. (2026-12-13)
 
 ## A guard that fires on legitimate content is worse than no guard
 
@@ -517,6 +520,10 @@ defect is free to pass, so passing it carries no information. **Choose the contr
 NEAREST thing the guard could confuse**: the sibling case, the off-by-one-level case, the
 same-shape-different-meaning case. If the control is easy, it is decoration.
 
+**A matcher or detector gets a null.** Run it on an input that cannot match (a mirrored copy, a
+shuffled one, another subject). That score is the floor: a real result at the floor is no result,
+whatever the raw number looks like.
+
 **Assert what must SURVIVE, not only what CHANGED.** This is the second half and it is the one that
 bites hardest on transforms. Checking your own edit tells you nothing about the collateral. Add
 invariants for the things whose loss would be catastrophic and silent: the document still contains
@@ -676,3 +683,9 @@ Lessons logged there, by heading:
 - Field case 2026-10-26 (b): a cap on a growing file is not a guard until something leaves
 - Field case 2026-11-11: three checks that looked at the wrong thing
 - Field case 2026-11-11 (b): the patch that did not apply, and the filter that hid the hit
+- Field case 2026-12-01: moving a 6,300 file folder into a git repo
+- Field case 2026-12-07: a derived artifact outlived the thing it was fitted to, and a ruler that could not see the change judged the change
+- Field case 2026-12-07 (b): one parse error ran none of the command, and a written-once file was edited three times before anything compared two timestamps
+- Field case 2026-12-08: a self-test fed evidence the real job did not have, and a zero-noise run that told a code bug from a weak method
+- Field case 2026-12-09: a matcher with a null beside it, an announcement after a semicolon, and a ledger in the folder that nobody searched
+- Field case 2026-12-13: a failed step behind a pipe, and a test run of nothing that passed

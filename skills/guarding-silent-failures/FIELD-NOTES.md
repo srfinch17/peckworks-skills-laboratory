@@ -175,5 +175,73 @@ From one animated-feature session.
 
 From the same session.
 
-1. **A patch that wrote nothing, chained with ";" to the steps that trusted it.** A Python patch script asserted three anchors before writing the file. The third anchor was wrong, so the script wrote nothing and raised. The command line joined the patch, the build and six filmed test runs with ";", so the build said OK and the runs ran: about five minutes of filming on unchanged code, read as "the fix did nothing". Guard: the patch prints one word on success and the build is chained behind it with "&&", never ";".
+1. **A patch that wrote nothing, chained with ";" to the steps that trusted it.** A Python patch script asserted three anchors before writing the file. The third anchor was wrong, so the script wrote nothing and raised. The command line joined the patch, the build and six filmed test runs with ";", so the build said OK and the runs ran: about five minutes of filming on unchanged code, read as "the fix did nothing". Guard: the patch prints one word on success and the build is chained behind it with "&&", never ";". The same holds for an announcement ("sent", "done") placed after the ";" (case 2026-12-09, item 2).
 2. **A filter on a detector's output is a claim about where the thing is.** A pop detector's report was filtered to the part of the picture where the animal was assumed to be (x over 1050). The animal's creep began at x 960. The filtered report was empty and "no pops" went to the owner, then was retracted when a strip was opened. Guard: read the place from the log first, and when a filtered report is empty, print the unfiltered count beside it.
+
+## Field case 2026-12-01: moving a 6,300 file folder into a git repo
+
+From one migration session. The copy, the push and a fresh clone were each checked by content hash. Five things still went wrong, all in the checks and tools around the copy.
+
+1. **An exclusion written by name covered one folder and missed its twin.** Build output was excluded as "bin and obj under folder A". Before the copy, a census printed what each rule left behind (count and file types), and a separate listing asked for any `bin` or `obj` outside folder A. It found a second project. Print what each exclusion actually matched, and ask where else the same shape lives.
+2. **Two sides of a comparison, read two different ways.** A page diff read the old file as bytes from git and the new file through text-mode `open()`, which turns CRLF into LF. 79 "differences" appeared, every one a line ending. Read both sides with the same call before believing a difference, or an equality.
+3. **"Safe to run twice" was tested twice in a row, and not after the target changed.** A merge script copied notes into a store and flagged a same-name file with different content as a conflict. Twice in a row it was quiet. Run again after one note had been edited in the store, it reported a conflict and wrote a duplicate. The source of a one-time import has to be marked as imported, and a repeat run has to be tested after legitimate change, the only time it differs from the first run.
+4. **A manifest of "tracked files", taken before the add.** The save step listed files git already tracked, so a file created since the last add was missing from the manifest, and the verify step published in a handoff note would have failed on a clone. Found by running that instruction against the repo it described, right after writing it.
+5. **The test location failed, not the thing tested.** A clone made under a 110 character scratch path pushed some files past 260 characters. One script crashed with "No such file", and an older shell refused to create a link. From a short path both passed. Before diagnosing a failure in a copy, check what differs about where the copy sits.
+
+What held: predicting the file count before each step (5,029 copied, 5,026 tracked, both exact), cloning with the hostile line-ending setting on purpose, and flipping one file's line endings in the clone to prove the verify step could fail.
+
+## Field case 2026-12-07: a derived artifact outlived the thing it was fitted to, and a ruler that could not see the change judged the change
+
+From one 3D texturing session.
+
+1. **Camera positions outlived the body they were fitted to.** The positions were fitted to a 3D body. The body was replaced, then replaced again, and the positions were not refitted. Nothing errored: the page drew, and the paint tore. For a day two reviewers explained the tears as a limit of the model, and one built a ranking on it. Refitting moved the measured error from about 13 and 17 cm to about 6. Guard: a derived artifact carries the identity (a hash) of what it was derived from, and a mismatch is a refusal or a loud flag.
+2. **A ruler that could not see the change.** A test of scaling a body per axis was judged by outline overlap after the cameras were refitted. That measure had not moved for a 4 percent width change on another car, so the "failed" verdict said nothing. Before reading a null or a "worse", show that the ruler moves for a change of that size.
+3. **A tool's number read as a fault.** A tool reported 40 to 48 percent of faces "unseen", which looked like a bug. Reading the tool's source first (six rules that skip a face, with line numbers) let the reviewer predict where the unseen faces would be before any rerun. The map matched on the large regions and missed on small relief. Read the tool's rule before treating its number as a fault, and write the prediction down first.
+4. **A guard that exists only in a debug build.** From the same source: the tool only asserts that a forced label projects inside the image, so a release build fills the missing pixels with magenta. It also fills holes of up to 100 faces by itself, so generated pixels were being counted as painted. A guard that exists only in a debug build is not a guard.
+
+## Field case 2026-12-07 (b): one parse error ran none of the command, and a written-once file was edited three times before anything compared two timestamps
+
+1. **One parse error ran none of the command.** A single PowerShell call was meant to post two status lines and edit a board file. A string held `"$now: text"`. PowerShell reads `$now:` as a scoped variable, the whole script failed to parse, and NOTHING ran, including the two posts that came before the bad line. The only sign was the error text. The fix is `${now}`. Before running such a step again, check whether its first effect landed, so nothing is posted twice.
+2. **A rule nobody checks is a reminder.** A mailbox protocol said a message is written once and never edited. On one day three questions were edited after their replies had been written. One addition held a question that sat unread for about half an hour, found only by chance in a status line. Twelve lines in the watcher (a question whose modified time is more than a minute after its newest reply) found all three on the first run, including one nobody knew about.
+
+## Field case 2026-12-08: a self-test fed evidence the real job did not have, and a zero-noise run that told a code bug from a weak method
+
+From one session advising other agents on fitting a 3D body to measurements and placing cameras.
+
+1. **The self-test was more generous than the job.** A fitting routine with eight free numbers shipped with a passing self-test: a planted error came back within half a millimetre. The test gave it 36 reference points spread over the whole shape. The agents who ran it had 12 points in two clusters. Thirteen runs failed their frozen pass lines and one made the body worse. Re-running the same self-test with 12 points placed where the real ones were reproduced the failure in six runs of six. Here the test's INPUT was the easy control. Build a test's inputs from the job's evidence (how many, where, how noisy) and state that budget next to the result.
+2. **Zero noise tells a code bug from a weak method.** Three camera-placement methods were tested on made-up cameras before being sent. Each failed, with errors of 3 to 9 cm where 1 was needed. The numbers were bad enough to doubt the test itself. One extra run with the click noise set to zero recovered the camera exactly, so the code was right and the method was too sensitive. A failing synthetic test gets a zero-noise run before anyone believes the failure or starts fixing code.
+3. **A method one equation short, found only by writing its test.** One of those methods had gone out described as exactly determined. Writing the synthetic test showed a rotation the evidence could not see (two reference points lying on one line). The description read as complete; the test could not be written without the missing piece. Writing the test is the cheapest review a method gets.
+4. **A number built on a reported figure nobody checked.** A scale factor was computed from a length another agent reported. The right length was a published specification the adviser already knew, and the two disagreed by 3 cm. The factor was tried and made the fit worse. A reported number gets one comparison with an independent source before anything is derived from it.
+5. **A ruler changed twice in a day and a finding flipped sign.** Two bodies were compared on a raster that counted interior holes, then on a filled raster, then on an exact silhouette. On one photo the better body changed between the second and the third, after the finding had been written down. Freeze the ruler by name before a read that will be quoted, and restate any earlier finding when the ruler changes.
+6. **A helper's "verbatim" is a digest.** Quotes from a vendor's documentation were fetched by a helper model and passed on as exact. They had been through a fetch tool's summary and the helper's own report, and one came from a different parameter than the claim it supported. Quotes relayed by a helper are a lead until one is checked against the page.
+
+**Win.** The three placement methods never reached a build, because the test ran before the message that would have sent them. The one method sent on a too-easy test is case 1.
+
+## Field case 2026-12-09: a matcher with a null beside it, an announcement after a semicolon, and a ledger in the folder that nobody searched
+
+From one session sending compute jobs to a machine the sender could not reach or test on.
+
+1. **The null set the floor, and nothing cleared it.** A job matched 23 close-up photos against 8 wide ones. Two controls rode inside it: a known case (a crop cut from a wide photo, which must match) and a null (the same close-up mirrored, which cannot). The known case passed 6 of 8. Every real close-up scored at its null's level (38 against a null of 42; 30 against 25), so the result was "placed 0 of 23" and no placement was read from it. Without the null the best raw scores would have looked like weak matches. A matcher or detector gets an input that cannot match, and its score is the floor a real result must clear.
+2. **"Sent" went out after a semicolon.** One command built a job folder in an "&&" chain and then, after ";", posted the line telling another agent to run it. An assert in the chain failed, no folder was made, and the line was posted. It is the 11-11 (b) case with an announcement in place of a build. Guard: the announcement goes inside the "&&" chain, after a listing of the thing it announces.
+3. **The ledger was in the folder and nobody searched it.** The project kept a ledger of nearly a thousand past results. That afternoon four pieces of advice went out against rows already in it; the matching job above repeated a negative recorded four weeks earlier. A fifth job was searched for first and withdrawn unsent. A record nobody searches fails silently: the repeat run returns a clean, plausible result that was already known. Guard: ask for the ledger at the start, and search it before a ranking, a recipe or a job leaves.
+
+**Win.** The null and the known case were written into the job before it was sent, so a failed matcher could not be read as a finding.
+
+## Field case 2026-12-13: a failed step behind a pipe, and a test run of nothing that passed
+
+From one session building a small desktop app.
+
+1. **The pipe answered for the program.** `tool add ... | tail -2 && run-tests`. The add failed with exit code 1 and saved an empty project list. The shell takes a pipeline's exit code from its LAST program, `tail` returned 0, and the chain went on. Another session had made the same slip days earlier, with a false "passed" sent to another agent. Run a step whose result matters on its own, or start the line with `set -o pipefail`.
+2. **Zero tests is a pass.** The test runner, given the empty list, printed one warning and exited 0. Nothing had run. A pass is a count of tests that ran: read the number, and refuse zero.
+3. **The first cause was wrong.** The failure was worked around in one minute and nearly written down with a guessed cause. A plain reproduction did not fail. Only adding the real projects' link to each other brought it back. Reproduce a cause before recording it, because a wrong note outlives the bug.
+4. **The guard's first draft was too wide.** A hook to refuse the shape in case 1 passed its self-test. Run over 26,961 past commands it would have stopped 1,037, many of them harmless. Narrowed to chains that go on to commit, push, publish, install or test, it stopped 153. Replay a new guard over real history before switching it on: a self-test says it fires, only history says how often it annoys.
+
+## Field case 2026-12-15: a program with a loaded half and a fresh half, checked only by a harness that loads everything fresh
+
+From one session on a small browser add-on.
+
+The host keeps one part of the program from load time and reads another part fresh from disk on every save. The author changed the message format between the two parts while the user's running copy held the older load. The user's first hand test failed at once. Two review rounds, eleven local checks and four real-site saves had not shown it, because the test harness always loads everything fresh and so cannot produce the mix.
+
+The error text was also useless: the helper that shortens an address for the message threw on the bad input and hid the real error.
+
+Guards: stamp a version in the fresh part, have the loaded part send its own version with each order, and refuse on mismatch with a plain "running an older copy, reload" message; add a self-check that fails if the two numbers differ. An error formatter must never throw: give it a fallback that prints the raw value.

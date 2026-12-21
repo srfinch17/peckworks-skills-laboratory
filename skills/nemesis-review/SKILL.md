@@ -142,6 +142,7 @@ The three load-bearing design elements (do not drop any):
 | Artifact is written for a known audience | Arm the adversary with the AUDIENCE's expertise (their stack, their era, their pet peeves); home-turf claims are where the artifact dies |
 | Artifact is interactive (page, UI, tool) | Arm the reviewer to run it with real input and its own harness; charter it to attack the author's check script too |
 | Re-review after a fix pass | Hand the reviewer the previous findings and the claimed fix for each; hunt caches without invalidation, inverted precedence rules, and checks fitted to the reported case |
+| A change widens who can read a file (new host, public route, published folder) | The whole file is in scope, not its diff: read it, or have the author search it for names, addresses and customer data |
 | Backstory | Professional grudge (lost a role/contract/bet), not personal |
 
 ## Implementation
@@ -207,6 +208,18 @@ partially granted (the spec's requirement bound one party, and the page describe
 bound the system). **Instruct at least one reviewer to list every "why this matters" sentence and
 verify each one against the primary source as if it were a factual claim.** The tell is a sentence
 that explains a benefit rather than stating a mechanism.
+
+**When the artifact is a PROCESS (several days of fast research, several agents or sessions), pair the
+nemesis with a TRACE reviewer, and expect stale-state false alarms.** The nemesis attacks the claims the
+process currently makes ("the first working recipe", a slogan standing on one instrument). The trace reviewer
+does one dull thing no hostile lens does: it follows every idea and every experiment from where it was first
+written to where its outcome was told to the person who asked, and lists the ones that never arrived. Field
+case 2026-11-18: the trace found 17 of 44 of the owner's ideas never reported back in plain words, which no
+amount of attacking the conclusions would have shown. Two cautions when you verify. First, a process reviewer
+reads files that are hours behind the running system, so "X is not wired in" and "Y never runs" are the claims
+to check against live state before accepting (3 findings of that kind were false that day). Second, the owner
+asked for it as a SHORT COURSE CORRECTION: a small review after each fast stretch beats one large review
+after a failure, so size it to two reviewers and accept or reject every finding in one pass.
 
 ## Running the review (the court checklist)
 

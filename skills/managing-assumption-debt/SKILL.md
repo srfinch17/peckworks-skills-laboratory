@@ -164,6 +164,8 @@ the agent only scaffolds", a review board of skeptics) rather than trusting reca
 - "They probably know this" (an inferred belief about competence, never confirmed)
 - "It's basically done / it didn't error, so it's working" (artifact-trust)
 - "I already know what that file / count / note says" (artifact-trust; open it)
+- "Here is my ranking / recipe / next experiment" in a long project whose findings record is unsearched
+  (artifact-trust; search it, or ask for it)
 - "The rule says never, so I'll bail" (applying a rule past its intended scope)
 - "We've spent so much on this already" (sunk cost talking)
 - About to push / send / publish without anyone asking "is this right, is this safe?"

@@ -92,3 +92,22 @@ From the same session. Two rules:
 
 - **Every wait loop in a brief carries a timeout.** A cheaper-model helper started a background shell that waited in an "until the file exists, sleep 5" loop for a test run it then abandoned under another name. The loop had no timeout and sat for three and a half hours, and the helper's final report was held back until the lead killed it, so for hours the helper looked like it had died without reporting. When a helper goes quiet, list the processes it started before deciding it is dead.
 - **A dead tool is a blocker only after the same job has been tried through one other route.** The lead's PowerShell tool failed on every call and the lead told the owner twice that building was blocked until a new session. Calling the same interpreter through the other shell tool (pwsh -NoProfile -File script.ps1 from Bash) worked first time, hours later. The test costs one call.
+
+## Field case 2026-11-16: bare headless calls for N short answers, and a pre-launch price that ran 10 to 20 times high
+
+A blind creativity pilot (three groups, three tasks, 90 ideas) needed many short independent model answers. Measured: 63 short creative Sonnet calls cost 62,486 tokens and $0.27 (about 1k tokens per call, about 690 of it fixed overhead); six Opus calls each sorting 30 cards cost 32,641 tokens and $0.40. The author's pre-launch estimate was 1 to 2 million tokens. It priced each run as an agent carrying about 20k tokens of harness context, so it ran 10 to 20 times HIGH. Nobody had run one call first.
+
+- **The stripped call:** `claude -p --model <model> --system-prompt "<one line>" --tools "" --disable-slash-commands --strict-mcp-config --setting-sources "" --output-format json`, prompt piped on stdin, run from an empty folder.
+- **Cost is measured per call:** the JSON reply carries `usage` and `total_cost_usd`.
+- **It carries no user memory:** a probe question confirmed such a call sees none.
+- **`--bare` is not an option on a subscription login:** it needs an API key and fails with "Not logged in".
+- **Rule:** price one real unit by running it, then multiply. A 20 times high price can kill a 67 cent test, and the owner acts on stated prices.
+
+## Field case 2026-12-08: three cheap helpers at a session close, and what each was good for
+
+The owner asked for a close-out pass (memory, lessons, skills) "using non frontier agents whenever the answer or work quality will not be negatively affected". Priced at about 300k tokens before launch, under the stop line; measured 257k across three helpers, each done in about a minute.
+
+- **Transcript miner (Sonnet, 91k):** a 10 MB session log parsed by its own scripts into failure groups, repeated commands, reversals and the owner's messages verbatim. It found the one tool failure that kept recurring (three writes to files not read in that context). It also merged two separate measurements into one cause. Its counts and quotes held; its causal summary did not.
+- **Stale-note sweep (Sonnet, 94k):** about 90 note files checked against six dated facts. Every line it quoted was quoted correctly, and its scripted index check found one unlinked file. It also proposed the same wrong correction in three places, copied from one wrong word in the orchestrator's own note. A helper cannot be more right than the notes it is handed.
+- **Cold run of a how-to (Haiku, 72k):** stopped at step 1 on a syntax error in a script the orchestrator had just written and described as working, and named two unclear sentences. The fix was one line; the orchestrator then ran the remaining steps inline, which cost less than a second hand-off.
+- **Rule:** give a cheap helper the counting, the quoting and the following of written steps. Keep for the frontier model: which cause is the cause, and what gets written into durable notes. Check a helper's proposed edit against the world, not against the note it was derived from.
